@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Value Sports - Official Portal</title>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f59e0b;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --success: #16a34a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 16px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.5px; cursor: pointer; }
+    .brand span { color: var(--accent); }
+    .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    button, .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #0f172a; }
+    .btn-accent:hover { filter: brightness(0.95); }
+    .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 0.82rem; }
+
+    .container { max-width: 1120px; margin: 24px auto; padding: 0 16px; }
+    .page { display: none; }
+    .page.active { display: block; }
+
+    .hero {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .hero h1 { font-size: 1.9rem; color: var(--primary-dark); margin-bottom: 8px; }
+    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto; }
+
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .option-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+    }
+    .option-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.07);
+      border-color: var(--primary);
+    }
+    .opt-num {
+      display: inline-block;
+      background: #e6f4f1;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .option-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .option-card p { color: var(--muted); font-size: 0.9rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; }
+    .req { color: var(--danger); }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .plan-box {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      cursor: pointer;
+    }
+    .plan-box.selected { border-color: var(--primary); background: #f0fdfa; }
+    .price { font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); margin: 6px 0; }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      background: #fff;
+    }
+    .list-item img {
+      width: 110px;
+      height: 75px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #e2e8f0;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    /* Profile + Printable Front/Back I-Card */
+    .profile-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    video { width: 100%; border-radius: 8px; background: #000; max-height: 180px; }
+
+    .printable-section {
+      margin-top: 20px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+    .printable-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cards-stage {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Standard ID Card Dimensions: 85.6mm x 54mm */
+    .print-id-card {
+      width: 342px;
+      height: 216px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #94a3b8;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+      display: flex;
+      flex-direction: column;
+      page-break-inside: avoid;
+    }
+    .pic-front-head {
+      background: linear-gradient(120deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pic-org { font-size: 0.84rem; font-weight: 800; letter-spacing: 0.5px; }
+    .pic-org span { color: var(--accent); }
+    .pic-tag {
+      background: rgba(255,255,255,0.18);
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .pic-front-body {
+      flex: 1;
+      padding: 10px 14px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: radial-gradient(circle at top right, #e6f4f1 0%, #ffffff 65%);
+    }
+    .pic-photo {
+      width: 74px;
+      height: 92px;
+      border-radius: 8px;
+      border: 2px solid var(--primary);
+      overflow: hidden;
+      background: #e2e8f0;
+      flex-shrink: 0;
+    }
+    .pic-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .pic-info { flex: 1; min-width: 0; }
+    .pic-id-pill {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 5px;
+      margin-bottom: 3px;
+    }
+    .pic-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pic-meta { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+    .pic-meta strong { color: var(--text); }
+    .pic-front-foot {
+      background: #f1f5f9;
+      border-top: 1px solid var(--border);
+      padding: 5px 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.65rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .pic-back-strip { height: 20px; background: #0f172a; margin-top: 9px; }
+    .pic-back-body {
+      flex: 1;
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pic-notes { flex: 1; font-size: 0.69rem; color: var(--muted); }
+    .pic-notes h5 { font-size: 0.76rem; color: var(--primary-dark); margin-bottom: 4px; }
+    .pic-notes ul { padding-left: 14px; }
+    .pic-notes li { margin-bottom: 2px; }
+    .pic-qr-box {
+      width: 94px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-left: 1px dashed var(--border);
+      padding-left: 8px;
+    }
+    .pic-qr-box img { width: 74px !important; height: 74px !important; }
+    .pic-qr-caption { font-size: 0.6rem; font-weight: 700; color: var(--muted); margin-top: 2px; }
+    .pic-back-foot {
+      background: var(--primary-dark);
+      color: #fff;
+      padding: 5px 14px;
+      font-size: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.92rem;
+    }
+    .alert-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .alert-info { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .alert-warn { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { padding: 10px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.88rem; }
+    th { background: #f8fafc; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .stat-box strong { display: block; font-size: 1.3rem; color: var(--primary-dark); }
+
+    /* Print only the active printable I-Card section */
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, .container > section:not(.active), .no-print { display: none !important; }
+      .page.active > .card { border: none; box-shadow: none; padding: 0; }
+      .page.active .card > *:not(.printing-target) { display: none !important; }
+      .printing-target { display: block !important; border: none; background: #fff; padding: 0; margin: 0; }
+      .cards-stage { justify-content: flex-start; gap: 14px; }
+      .print-id-card { box-shadow: none; border: 1px solid #64748b; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand" onclick="showPage('home')">MY <span>VALUE SPORTS</span></div>
+    <div class="nav-btns">
+      <button class="btn-outline btn-sm" onclick="showPage('home')">Home (6 Options)</button>
+      <button class="btn-outline btn-sm" onclick="showPage('login')">Student Login</button>
+      <button class="btn-accent btn-sm" onclick="showPage('admin')">Admin Panel</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <!-- HOME PAGE -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <h1>My Value Sports</h1>
+      <p>Players, Coaches, Tournaments aur Academies ke liye official platform. Neeche diye gaye 6 options mein se apna option chunein.</p>
+    </div>
+
+    <div class="grid-6">
+      <div class="option-card" onclick="showPage('free-join')">
+        <span class="opt-num">1. PEHLA OPTION</span>
+        <h3>Free Joining</h3>
+        <p>Bilkul free member baniye. Koi charge nahi—apni details bhariye aur turant join kijiye.</p>
+      </div>
+
+      <div class="option-card" onclick="showPage('tournaments')">
+        <span class="opt-num">2. DUSRA OPTION</span>
+        <h3>Tournament</h3>
+        <p>Upcoming Football, Volleyball, Cricket aur sabhi tournaments ki list dekhein aur register karein.</p>
+      </div>
+
+      <div class="option-card" onclick="showPage('icard')">
+        <span class="opt-num">3. TEESRA OPTION</span>
+        <h3>I-Card Apply</h3>
+        <p>₹199 Card, ₹499 Card ya ₹499 Coach ID Card apply karein. Automatic ID + QR + Profile banegi.</p>
+      </div>
+
+      <div class="option-card" onclick="showPage('sponsor')">
+        <span class="opt-num">4. CHAUTHA OPTION</span>
+        <h3>Sponsor</h3>
+        <p>My Value Sports ke saath sponsor banein. Sponsor details padhein aur form submit karein.</p>
+      </div>
+
+      <div class="option-card" onclick="showPage('coaching')">
+        <span class="opt-num">5. PAANCHWA OPTION</span>
+        <h3>Coaching / Academy</h3>
+        <p>Apne area (jaise Saroj Nagar) ka naam search karein, academy ka contact paayein aur Card pe 10% discount lein.</p>
+      </div>
+
+      <div class="option-card" onclick="showPage('login')">
+        <span class="opt-num">6. CHHATHA OPTION</span>
+        <h3>Student Profile / Login</h3>
+        <p>Apni I-Card ID (jaise <code>MVS 00 1</code>) aur Contact Number se login karke profile aur printable card dekhein.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. FREE JOINING -->
+  <section id="page-free-join" class="page">
+    <div class="card">
+      <div class="section-head">
+        <h2>1. Free Joining (Bilkul Free)</h2>
+        <button class="btn-primary btn-sm" onclick="showPage('home')">← Home</button>
+      </div>
+      <div class="alert alert-success">Is joining ka koi charge nahi hai. Form bharte hi aap member ban jayenge.</div>
+      <form onsubmit="handleFreeJoin(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Bacche Ka Naam <span class="req">*</span></label>
+            <input type="text" id="fjName" required placeholder="Poora naam likhein" />
+          </div>
+          <div class="form-group">
+            <label>Father Ka Naam <span class="req">*</span></label>
+            <input type="text" id="fjFather" required placeholder="Pita ka naam" />
+          </div>
+          <div class="form-group">
+            <label>Date of Birth <span class="req">*</span></label>
+            <input type="date" id="fjDob" required />
+          </div>
+          <div class="form-group">
+            <label>Contact Number <span class="req">*</span></label>
+            <input type="tel" id="fjPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" />
+          </div>
+          <div class="form-group">
+            <label>State <span class="req">*</span></label>
+            <input type="text" id="fjState" required placeholder="Jaise Delhi, UP, Haryana" />
+          </div>
+          <div class="form-group">
+            <label>Sport <span class="req">*</span></label>
+            <select id="fjSport" required>
+              <option value="">Sport chunein</option>
+              <option>Football</option>
+              <option>Volleyball</option>
+              <option>Cricket</option>
+              <option>Athletics</option>
+              <option>Badminton</option>
+              <option>Kabaddi</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Free Member Banein</button>
+      </form>
+      <div id="freeJoinResult" style="margin-top:16px;"></div>
+    </div>
+  </section>
+
+  <!-- 2. TOURNAMENT -->
+  <section id="page-tournaments" class="page">
+    <div class="card">
+      <div class="section-head">
+        <h2>2. Upcoming Tournaments</h2>
+        <button class="btn-primary btn-sm" onclick="showPage('home')">← Home</button>
+      </div>
+      <p style="color:var(--muted); margin-bottom:16px;">Kisi bhi tournament pe click karke uski poori detail dekhein aur Join/Register karein.</p>
+      <div id="tournamentList"></div>
+      <div id="tournamentDetailBox" style="margin-top:20px;"></div>
+    </div>
+  </section>
+
+  <!-- 3. I-CARD APPLY -->
+  <section id="page-icard" class="page">
+    <div class="card">
+      <div class="section-head">
+        <h2>3. I-Card Apply</h2>
+        <button class="btn-primary btn-sm" onclick="showPage('home')">← Home</button>
+      </div>
+
+      <h3>Card Ka Option Chunein:</h3>
+      <div class="plans-grid" style="margin-top:12px;">
+        <div class="plan-box selected" data-plan="199 Wala Card" data-price="199" onclick="selectPlan(this)">
+          <strong>199 Wala Card</strong>
+          <div class="price">₹199</div>
+          <p style="font-size:0.85rem; color:var(--muted);">Player I-Card + QR Profile + 10% Coaching Discount</p>
+        </div>
+        <div class="plan-box" data-plan="499 Wala Card" data-price="499" onclick="selectPlan(this)">
+          <strong>499 Wala Card</strong>
+          <div class="price">₹499</div>
+          <p style="font-size:0.85rem; color:var(--muted);">Premium Player I-Card + QR Profile + 3 Videos + 10% Coaching Discount</p>
+        </div>
+        <div class="plan-box" data-plan="Coach Ka ID Card - 499 Wala" data-price="499" onclick="selectPlan(this)">
+          <strong>Coach Ka ID Card - 499 Wala</strong>
+          <div class="price">₹499</div>
+          <p style="font-size:0.85rem; color:var(--muted);">Official Coach I-Card + QR Verification Profile</p>
+        </div>
+      </div>
+
+      <form onsubmit="handleICardApply(event)">
+        <h3 style="margin-bottom:12px;">I-Card Form (Compulsory Details)</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Naam <span class="req">*</span></label>
+            <input type="text" id="icName" required placeholder="Poora naam" />
+          </div>
+          <div class="form-group">
+            <label>Father Ka Naam <span class="req">*</span></label>
+            <input type="text" id="icFather" required placeholder="Father ka naam" />
+          </div>
+          <div class="form-group">
+            <label>Date of Birth <span class="req">*</span></label>
+            <input type="date" id="icDob" required />
+          </div>
+          <div class="form-group">
+            <label>Contact Number (Login Password banega) <span class="req">*</span></label>
+            <input type="tel" id="icPhone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" />
+          </div>
+          <div class="form-group">
+            <label>State <span class="req">*</span></label>
+            <input type="text" id="icState" required placeholder="State ka naam" />
+          </div>
+          <div class="form-group">
+            <label>Sport <span class="req">*</span></label>
+            <input type="text" id="icSport" required placeholder="Jaise Cricket, Football, Athletics" />
+          </div>
+          <div class="form-group">
+            <label>Photo Upload (COMPULSORY) <span class="req">*</span></label>
+            <input type="file" id="icPhoto" accept="image/*" required />
+          </div>
+        </div>
+
+        <h3 style="margin:16px 0 10px;">Optional Videos (Bina Video ke bhi Form Submit hoga — Max 3 Videos)</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>1. Khelte hue wali Video (Optional)</label>
+            <input type="file" id="vidPlaying" accept="video/*" />
+          </div>
+          <div class="form-group">
+            <label>2. Introduction wali Video (Optional)</label>
+            <input type="file" id="vidIntro" accept="video/*" />
+          </div>
+          <div class="form-group">
+            <label>3. Skill wali Video (Optional)</label>
+            <input type="file" id="vidSkill" accept="video/*" />
+          </div>
+        </div>
+
+        <div class="alert alert-info">
+          Selected Card: <strong id="selectedPlanLabel">199 Wala Card (₹199)</strong>. Submit karte hi automatic ID (jaise <code>MVS 00 1</code>), QR Code aur Profile ban jayegi.
+        </div>
+        <button type="submit" class="btn-primary">Payment & Generate I-Card</button>
+      </form>
+      <div id="icardResult" style="margin-top:20px;"></div>
+    </div>
+  </section>
+
+  <!-- 4. SPONSOR -->
+  <section id="page-sponsor" class="page">
+    <div class="card">
+      <div class="section-head">
+        <h2>4. Become a Sponsor</h2>
+        <button class="btn-primary btn-sm" onclick="showPage('home')">← Home</button>
+      </div>
+      <div class="alert alert-info">
+        <strong>My Value Sports Sponsorship:</strong> Tournaments, grassroots players aur coaching academies ko support karke apni brand visibility badhayein. Neeche form bharein—hamari team aapse sampark karegi.
+      </div>
+      <form onsubmit="handleSponsorSubmit(event)">
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Sponsor / Company Ka Naam <span class="req">*</span></label>
+            <input type="text" id="spName" required placeholder="Aapka ya brand ka naam" />
+          </div>
+          <div class="form-group">
+            <label>Contact Number <span class="req">*</span></label>
+            <input type="tel" id="spPhone" required placeholder="Mobile number" />
+          </div>
+          <div class="form-group">
+            <label>Email / City</label>
+            <input type="text" id="spCity" placeholder="Shehar ya email" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Sponsorship Details / Message <span class="req">*</span></label>
+          <textarea id="spMsg" rows="3" required placeholder="Aap kis sport ya tournament mein sponsor karna chahte hain?"></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Sponsor Request Bhejein</button>
+      </form>
+      <div id="sponsorResult" style="margin-top:14px;"></div>
+    </div>
+  </section>
+
+  <!-- 5. COACHING / ACADEMY -->
+  <section id="page-coaching" class="page">
+    <div class="card">
+      <div class="section-head">
+        <h2>5. Coaching / Academy Search</h2>
+        <button class="btn-primary btn-sm" onclick="showPage('home')">← Home</button>
+      </div>
+      <div class="alert alert-success">
+        Apne area ka naam search karein (jaise <strong>Saroj Nagar</strong>). Agar aapke paas <strong>My Value Sports ka Card</strong> hai to coaching mein <strong>10% Discount</strong> milega!
+      </div>
+      <div class="form-group" style="display:flex; gap:10px; max-width:520px;">
+        <input type="text" id="coachingSearchInput" placeholder="Area likhein — jaise Saroj Nagar" oninput="renderCoachingList()" />
+        <button type="button" class="btn-primary" onclick="renderCoachingList()">Search</button>
+      </div>
+      <div id="coachingList" style="margin-top:16px;"></div>
+    </div>
+  </section>
+
+  <!-- 6. STUDENT PROFILE / LOGIN -->
+  <section id="page-login" class="page">
+    <div class="card">
+      <div class="section-head">
+        <h2>6. Student Profile / Login</h2>
+        <button class="btn-primary btn-sm" onclick="showPage('home')">← Home</button>
+      </div>
+      <p style="color:var(--muted); margin-bottom:14px;">
+        Login ID aapki I-Card ID hai (format: <code>MVS 00 1</code>) aur Password aapka Contact Number hai.
+      </p>
+      <form onsubmit="handleStudentLogin(event)" class="form-grid" style="align-items:end;">
+        <div class="form-group">
+          <label>Login ID (I-Card Number)</label>
+          <input type="text" id="loginId" required placeholder="e.g. MVS 00 1" />
+        </div>
+        <div class="form-group">
+          <label>Password (Contact Number)</label>
+          <input type="password" id="loginPass" required placeholder="10-digit Contact Number" />
+        </div>
+        <div class="form-group">
+          <button type="submit" class="btn-primary">Open Profile</button>
+        </div>
+      </form>
+      <div id="studentProfileView" style="margin-top:20px;"></div>
+    </div>
+  </section>
+
+  <!-- ADMIN PANEL -->
+  <section id="page-admin" class="page">
+    <div class="card">
+      <div class="section-head">
+        <h2>Admin Panel (Sirf Admin Ke Liye)</h2>
+        <div style="display:flex; gap:8px;">
+          <button id="adminLogoutBtn" class="btn-danger btn-sm" style="display:none;" onclick="logoutAdmin()">Logout</button>
+          <button class="btn-primary btn-sm" onclick="showPage('home')">← Home</button>
+        </div>
+      </div>
+
+      <div id="adminLockBox">
+        <div class="alert alert-warn">
+          Admin Panel protected hai. Kripya Admin Password dalein (Demo Password: <code>MVS@Admin2026</code>).
+        </div>
+        <form onsubmit="handleAdminLogin(event)" class="form-grid" style="max-width:480px; align-items:end;">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Admin Password <span class="req">*</span></label>
+            <input type="password" id="adminPassInput" required placeholder="Admin password likhein" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <button type="submit" class="btn-primary">Unlock Admin</button>
+          </div>
+        </form>
+        <div id="adminLoginError" style="margin-top:10px;"></div>
+      </div>
+
+      <div id="adminDashboard" style="display:none;">
+        <div class="stats-row" id="adminStatsRow"></div>
+
+        <div class="form-grid">
+          <div class="card" style="margin:0;">
+            <h3>Naya Tournament Add Karein</h3>
+            <form onsubmit="handleAddTournament(event)" style="margin-top:12px;">
+              <div class="form-group">
+                <label>Tournament Ka Naam <span class="req">*</span></label>
+                <input type="text" id="tTitle" required placeholder="e.g. Delhi Football Cup" />
+              </div>
+              <div class="form-group">
+                <label>Sport <span class="req">*</span></label>
+                <input type="text" id="tSport" required placeholder="Football / Volleyball / Cricket" />
+              </div>
+              <div class="form-group">
+                <label>Kab Ho Raha Hai (Date) <span class="req">*</span></label>
+                <input type="text" id="tDate" required placeholder="e.g. 25 Jan 2027" />
+              </div>
+              <div class="form-group">
+                <label>Kaha Ho Raha Hai (Venue) <span class="req">*</span></label>
+                <input type="text" id="tVenue" required placeholder="Stadium / Ground & City" />
+              </div>
+              <div class="form-group">
+                <label>Kya Prize Hai <span class="req">*</span></label>
+                <input type="text" id="tPrize" required placeholder="e.g. ₹51,000 + Trophy" />
+              </div>
+              <div class="form-group">
+                <label>Tournament Photo (Optional)</label>
+                <input type="file" id="tPhoto" accept="image/*" />
+              </div>
+              <button type="submit" class="btn-primary">Tournament Upload Karein</button>
+            </form>
+          </div>
+
+          <div class="card" style="margin:0;">
+            <h3>Coaching Centre Add Karein</h3>
+            <form onsubmit="handleAddCoaching(event)" style="margin-top:12px;">
+              <div class="form-group">
+                <label>Coaching Centre Ka Naam <span class="req">*</span></label>
+                <input type="text" id="cName" required placeholder="Academy ka naam" />
+              </div>
+              <div class="form-group">
+                <label>Coaching Centre Ka Number <span class="req">*</span></label>
+                <input type="tel" id="cPhone" required placeholder="Contact number" />
+              </div>
+              <div class="form-group">
+                <label>Kis Area Me Hai <span class="req">*</span></label>
+                <input type="text" id="cArea" required placeholder="e.g. Saroj Nagar" />
+              </div>
+              <div class="form-group">
+                <label>Kis Sport Ki Coaching Hai <span class="req">*</span></label>
+                <input type="text" id="cSport" required placeholder="e.g. Cricket, Football" />
+              </div>
+              <button type="submit" class="btn-primary">Coaching Add Karein</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:20px;">
+          <h3>Sabhi Students / I-Card Profiles & ₹49 Update Tool</h3>
+          <div id="adminStudentsTable" style="overflow-x:auto;"></div>
+          <div id="adminUpdateToolBox" style="margin-top:18px;"></div>
+          <div id="adminSelectedProfile" style="margin-top:18px;"></div>
+        </div>
+
+        <div class="card">
+          <h3>₹49 I-Card Update Fee History</h3>
+          <div id="adminFeeLogTable" style="overflow-x:auto;"></div>
+          <hr style="margin:16px 0; border:none; border-top:1px solid var(--border);" />
+          <div id="adminExtraLogs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  const DB_KEY = "MVS_PORTAL_DATA_V3";
+  const ADMIN_PASS = "MVS@Admin2026";
+  const UPDATE_FEE = 49;
+
+  let isAdminAuthenticated = false;
+
+  const defaultData = {
+    counter: 0,
+    freeMembers: [],
+    students: [],
+    updateLogs: [],
+    tournaments: [
+      {
+        id: "t1",
+        title: "Open Football Championship",
+        sport: "Football",
+        date: "15 Feb 2027",
+        venue: "JLN Complex Ground, New Delhi",
+        prize: "₹25,000 + Winner Trophy & Certificates",
+        photo: ""
+      },
+      {
+        id: "t2",
+        title: "District Volleyball League",
+        sport: "Volleyball",
+        date: "28 Feb 2027",
+        venue: "Thyagaraj Sports Area, Delhi",
+        prize: "₹15,000 + Medals",
+        photo: ""
+      },
+      {
+        id: "t3",
+        title: "Youth Cricket Knockout",
+        sport: "Cricket",
+        date: "10 Mar 2027",
+        venue: "Roshanara Club Ground, Delhi",
+        prize: "₹51,000 + Player of the Series Kit",
+        photo: ""
+      }
+    ],
+    registrations: [],
+    coachings: [
+      { id: "c1", name: "Saroj Nagar Sports Academy", phone: "9811001122", area: "Saroj Nagar", sport: "Cricket & Football" },
+      { id: "c2", name: "Capital Athletic & Volleyball Club", phone: "9811003344", area: "Connaught Place", sport: "Volleyball & Athletics" }
+    ],
+    sponsors: []
+  };
+
+  function loadDB() {
+    const raw = localStorage.getItem(DB_KEY);
+    if (!raw) {
+      localStorage.setItem(DB_KEY, JSON.stringify(defaultData));
+      return structuredClone(defaultData);
+    }
+    const parsed = JSON.parse(raw);
+    if (!parsed.updateLogs) parsed.updateLogs = [];
+    return parsed;
+  }
+
+  function saveDB(data) {
+    localStorage.setItem(DB_KEY, JSON.stringify(data));
+  }
+
+  let db = loadDB();
+  let selectedCard = { plan: "199 Wala Card", price: 199 };
+
+  function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+    const target = document.getElementById("page-" + pageId);
+    if (target) target.classList.add("active");
+
+    if (pageId === "tournaments") {
+      renderTournaments();
+      document.getElementById("tournamentDetailBox").innerHTML = "";
+    }
+    if (pageId === "coaching") renderCoachingList();
+    if (pageId === "admin") syncAdminGate();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function syncAdminGate() {
+    document.getElementById("adminLockBox").style.display = isAdminAuthenticated ? "none" : "block";
+    document.getElementById("adminDashboard").style.display = isAdminAuthenticated ? "block" : "none";
+    document.getElementById("adminLogoutBtn").style.display = isAdminAuthenticated ? "inline-block" : "none";
+    if (isAdminAuthenticated) renderAdminPanel();
+  }
+
+  function handleAdminLogin(e) {
+    e.preventDefault();
+    const entered = document.getElementById("adminPassInput").value;
+    if (entered === ADMIN_PASS) {
+      isAdminAuthenticated = true;
+      document.getElementById("adminPassInput").value = "";
+      document.getElementById("adminLoginError").innerHTML = "";
+      syncAdminGate();
+    } else {
+      document.getElementById("adminLoginError").innerHTML =
+        `<div class="alert alert-warn">Galat Admin Password! Kripya sahi password dalein.</div>`;
+    }
+  }
+
+  function logoutAdmin() {
+    isAdminAuthenticated = false;
+    document.getElementById("adminUpdateToolBox").innerHTML = "";
+    document.getElementById("adminSelectedProfile").innerHTML = "";
+    syncAdminGate();
+  }
+
+  function fileToDataURL(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return resolve("");
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // 1. FREE JOINING
+  function handleFreeJoin(e) {
+    e.preventDefault();
+    const member = {
+      name: document.getElementById("fjName").value.trim(),
+      father: document.getElementById("fjFather").value.trim(),
+      dob: document.getElementById("fjDob").value,
+      phone: document.getElementById("fjPhone").value.trim(),
+      state: document.getElementById("fjState").value.trim(),
+      sport: document.getElementById("fjSport").value,
+      joinedAt: new Date().toLocaleString()
+    };
+    db.freeMembers.push(member);
+    saveDB(db);
+    e.target.reset();
+    document.getElementById("freeJoinResult").innerHTML = `
+      <div class="alert alert-success">
+        <strong>Badhai ho ${member.name}!</strong> Aap <strong>My Value Sports</strong> ke Free Member ban chuke hain (Sport: ${member.sport}).
+      </div>
+    `;
+  }
+
+  // 2. TOURNAMENTS
+  function renderTournaments() {
+    const box = document.getElementById("tournamentList");
+    if (!db.tournaments.length) {
+      box.innerHTML = `<p style="color:var(--muted);">Abhi koi tournament upload nahi hua hai.</p>`;
+      return;
+    }
+    box.innerHTML = db.tournaments.map(t => `
+      <div class="list-item" onclick="openTournamentDetail('${t.id}')" style="cursor:pointer;">
+        ${t.photo ? `<img src="${t.photo}" alt="${t.title}" />` : `<img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='75'><rect width='110' height='75' fill='%23cbd5e1'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23334155' font-size='12'>${t.sport}</text></svg>" alt="${t.sport}" />`}
+        <div style="flex:1;">
+          <span class="badge">${t.sport}</span>
+          <h3 style="margin:4px 0;">${t.title}</h3>
+          <p style="font-size:0.88rem; color:var(--muted);">Date: <strong>${t.date}</strong> | Venue: <strong>${t.venue}</strong></p>
+        </div>
+        <button class="btn-primary btn-sm">Detail Dekhein</button>
+      </div>
+    `).join("");
+  }
+
+  function openTournamentDetail(id) {
+    const t = db.tournaments.find(item => item.id === id);
+    if (!t) return;
+    document.getElementById("tournamentDetailBox").innerHTML = `
+      <div class="card" style="background:#f8fafc;">
+        <span class="badge">${t.sport}</span>
+        <h3 style="margin:8px 0; font-size:1.3rem;">${t.title}</h3>
+        ${t.photo ? `<img src="${t.photo}" alt="${t.title}" style="max-width:320px; width:100%; border-radius:10px; margin:10px 0;" />` : ""}
+        <p><strong>Kaha ho raha hai:</strong> ${t.venue}</p>
+        <p><strong>Kab ho raha hai:</strong> ${t.date}</p>
+        <p><strong>Kya Prize hai:</strong> ${t.prize}</p>
+        <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+        <h4>JOIN / REGISTER</h4>
+        <form onsubmit="handleTournamentRegister(event, '${t.id}')" class="form-grid" style="margin-top:10px;">
+          <div class="form-group">
+            <label>Player Ka Naam <span class="req">*</span></label>
+            <input type="text" id="regName" required placeholder="Apna naam" />
+          </div>
+          <div class="form-group">
+            <label>Contact Number <span class="req">*</span></label>
+            <input type="tel" id="regPhone" required placeholder="Mobile number" />
+          </div>
+          <div class="form-group">
+            <label>I-Card Number (Agar hai to)</label>
+            <input type="text" id="regCardId" placeholder="e.g. MVS 00 1" />
+          </div>
+          <div class="form-group" style="display:flex; align-items:end;">
+            <button type="submit" class="btn-accent">JOIN / REGISTER</button>
+          </div>
+        </form>
+        <div id="regMsg"></div>
+      </div>
+    `;
+  }
+
+  function handleTournamentRegister(e, tournamentId) {
+    e.preventDefault();
+    const t = db.tournaments.find(item => item.id === tournamentId);
+    db.registrations.push({
+      tournamentId,
+      tournamentTitle: t ? t.title : tournamentId,
+      playerName: document.getElementById("regName").value.trim(),
+      phone: document.getElementById("regPhone").value.trim(),
+      cardId: document.getElementById("regCardId").value.trim() || "Not Provided",
+      date: new Date().toLocaleString()
+    });
+    saveDB(db);
+    e.target.reset();
+    document.getElementById("regMsg").innerHTML = `
+      <div class="alert alert-success" style="margin-top:10px;">
+        Aapka registration <strong>${t.title}</strong> ke liye confirm ho gaya hai!
+      </div>
+    `;
+  }
+
+  // 3. I-CARD APPLY + FORMAT MVS 00 <Number>
+  function selectPlan(el) {
+    document.querySelectorAll(".plan-box").forEach(b => b.classList.remove("selected"));
+    el.classList.add("selected");
+    selectedCard = {
+      plan: el.getAttribute("data-plan"),
+      price: el.getAttribute("data-price")
+    };
+    document.getElementById("selectedPlanLabel").textContent = `${selectedCard.plan} (₹${selectedCard.price})`;
+  }
+
+  function generateMvsId(num) {
+    return `MVS 00 ${num}`;
+  }
+
+  async function handleICardApply(e) {
+    e.preventDefault();
+    const photoFile = document.getElementById("icPhoto").files[0];
+    if (!photoFile) {
+      alert("Photo upload compulsory hai!");
+      return;
+    }
+
+    db.counter += 1;
+    const mvsId = generateMvsId(db.counter);
+
+    const photoData = await fileToDataURL(photoFile);
+    const v1 = await fileToDataURL(document.getElementById("vidPlaying").files[0]);
+    const v2 = await fileToDataURL(document.getElementById("vidIntro").files[0]);
+    const v3 = await fileToDataURL(document.getElementById("vidSkill").files[0]);
+
+    const phone = document.getElementById("icPhone").value.trim();
+
+    const student = {
+      id: mvsId,
+      username: mvsId,
+      password: phone,
+      cardType: selectedCard.plan,
+      amountPaid: selectedCard.price,
+      name: document.getElementById("icName").value.trim(),
+      father: document.getElementById("icFather").value.trim(),
+      dob: document.getElementById("icDob").value,
+      phone: phone,
+      state: document.getElementById("icState").value.trim(),
+      sport: document.getElementById("icSport").value.trim(),
+      photo: photoData,
+      videos: [
+        v1 ? { title: "1. Khelte hue wali Video", src: v1 } : null,
+        v2 ? { title: "2. Introduction wali Video", src: v2 } : null,
+        v3 ? { title: "3. Skill wali Video", src: v3 } : null
+      ].filter(Boolean),
+      createdAt: new Date().toLocaleString()
+    };
+
+    db.students.push(student);
+    saveDB(db);
+    e.target.reset();
+
+    const uid = "apply_" + Date.now();
+    document.getElementById("icardResult").innerHTML = `
+      <div class="alert alert-success">
+        <strong>Payment Safal!</strong> Aapka I-Card, QR Code aur Profile ban chuka hai.<br/>
+        <strong>I-Card / Login ID:</strong> <code>${student.id}</code> | <strong>Password:</strong> <code>${student.password}</code>
+      </div>
+    ` + renderStudentProfileWithPrintableCard(student, uid);
+
+    hydrateCardQR(student, uid);
+  }
+
+  function getRoleBadgeText(cardType) {
+    return (cardType || "").toLowerCase().includes("coach") ? "COACH ID CARD" : "PLAYER I-CARD";
+  }
+
+  function renderStudentProfileWithPrintableCard(st, uid) {
+    const videosHTML = st.videos && st.videos.length
+      ? `<div class="video-grid">${st.videos.map(v => `
+          <div>
+            <p style="font-size:0.82rem; font-weight:600; margin-bottom:4px;">${v.title}</p>
+            <video src="${v.src}" controls></video>
+          </div>
+        `).join("")}</div>`
+      : `<p style="color:var(--muted); font-size:0.88rem; margin-top:8px;">Is profile mein koi video upload nahi ki gayi hai (Sirf Photo + Profile visible hai).</p>`;
+
+    return `
+      <div class="profile-box no-print">
+        <div class="card" style="margin:0;">
+          <h4>Student Details</h4>
+          <div style="display:flex; gap:14px; align-items:center; margin:12px 0;">
+            <img src="${st.photo}" alt="${st.name}" style="width:76px; height:76px; border-radius:50%; object-fit:cover; border:2px solid var(--primary);" />
+            <div>
+              <h3>${st.name}</h3>
+              <div style="font-weight:800; color:var(--primary-dark);">ID: ${st.id}</div>
+              <span class="badge">${st.cardType}</span>
+            </div>
+          </div>
+          <p style="font-size:0.88rem;"><strong>Father:</strong> ${st.father} | <strong>DOB:</strong> ${st.dob}</p>
+          <p style="font-size:0.88rem;"><strong>Contact:</strong> ${st.phone}</p>
+          <p style="font-size:0.88rem;"><strong>Sport:</strong> ${st.sport} | <strong>State:</strong> ${st.state}</p>
+          <div class="alert alert-warn" style="margin-top:12px; margin-bottom:0; font-size:0.8rem;">
+            <strong>I-Card Update Policy:</strong> Baccha khud update nahi kar sakta. Photo ya Number change karwane ke liye Admin ko request bhejni hogi (<strong>₹49</strong> alag se charge hoga).
+          </div>
+        </div>
+
+        <div class="card" style="margin:0;">
+          <h4>Uploaded Videos (${st.videos ? st.videos.length : 0} / 3)</h4>
+          ${videosHTML}
+        </div>
+      </div>
+
+      <div id="printable_wrap_${uid}" class="printable-section">
+        <div class="printable-header">
+          <div>
+            <h4>Printable Front & Back I-Card — ${st.id}</h4>
+            <span style="font-size:0.8rem; color:var(--muted);">Standard 85.6mm × 54mm Card Layout (ID, Photo, Sport & QR Connected)</span>
+          </div>
+          <button type="button" class="btn-primary btn-sm no-print" onclick="printCardSection('printable_wrap_${uid}')">Print Front & Back I-Card</button>
+        </div>
+
+        <div class="cards-stage">
+          <!-- FRONT -->
+          <div class="print-id-card">
+            <div class="pic-front-head">
+              <div class="pic-org">MY <span>VALUE SPORTS</span></div>
+              <div class="pic-tag">${getRoleBadgeText(st.cardType)}</div>
+            </div>
+            <div class="pic-front-body">
+              <div class="pic-photo">
+                <img src="${st.photo}" alt="${st.name}" />
+              </div>
+              <div class="pic-info">
+                <div class="pic-id-pill">${st.id}</div>
+                <div class="pic-name">${st.name}</div>
+                <div class="pic-meta"><strong>Sport:</strong> ${st.sport}</div>
+                <div class="pic-meta"><strong>State:</strong> ${st.state}</div>
+                <div class="pic-meta"><strong>Contact:</strong> ${st.phone}</div>
+              </div>
+            </div>
+            <div class="pic-front-foot">
+              <span>Login ID: <strong>${st.id}</strong></span>
+              <span>${st.cardType}</span>
+            </div>
+          </div>
+
+          <!-- BACK -->
+          <div class="print-id-card">
+            <div class="pic-back-strip"></div>
+            <div class="pic-back-body">
+              <div class="pic-notes">
+                <h5>Member Benefits & Rules</h5>
+                <ul>
+                  <li><strong>10% Discount</strong> at partner My Value Sports Coaching Centres.</li>
+                  <li>Scan QR for full profile, ID & uploaded videos.</li>
+                  <li>Photo/Number update via Admin only (<strong>₹49</strong> fee).</li>
+                </ul>
+              </div>
+              <div class="pic-qr-box">
+                <div id="qr_${uid}"></div>
+                <div class="pic-qr-caption">SCAN PROFILE</div>
+              </div>
+            </div>
+            <div class="pic-back-foot">
+              <span>My Value Sports Portal</span>
+              <span>${st.id}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function hydrateCardQR(st, uid) {
+    const qrEl = document.getElementById("qr_" + uid);
+    if (!qrEl) return;
+    qrEl.innerHTML = "";
+    new QRCode(qrEl, {
+      text: JSON.stringify({
+        id: st.id,
+        name: st.name,
+        sport: st.sport,
+        state: st.state,
+        phone: st.phone,
+        videosCount: st.videos ? st.videos.length : 0
+      }),
+      width: 74,
+      height: 74
+    });
+  }
+
+  function printCardSection(sectionId) {
+    document.querySelectorAll(".printing-target").forEach(el => el.classList.remove("printing-target"));
+    const sec = document.getElementById(sectionId);
+    if (!sec) return;
+    sec.classList.add("printing-target");
+    window.print();
+    setTimeout(() => sec.classList.remove("printing-target"), 400);
+  }
+
+  // 4. SPONSOR
+  function handleSponsorSubmit(e) {
+    e.preventDefault();
+    db.sponsors.push({
+      name: document.getElementById("spName").value.trim(),
+      phone: document.getElementById("spPhone").value.trim(),
+      city: document.getElementById("spCity").value.trim(),
+      message: document.getElementById("spMsg").value.trim(),
+      date: new Date().toLocaleString()
+    });
+    saveDB(db);
+    e.target.reset();
+    document.getElementById("sponsorResult").innerHTML = `
+      <div class="alert alert-success">Dhanyavaad! Aapki sponsorship request receive ho gayi hai.</div>
+    `;
+  }
+
+  // 5. COACHING / ACADEMY
+  function renderCoachingList() {
+    const q = (document.getElementById("coachingSearchInput")?.value || "").trim().toLowerCase();
+    const list = document.getElementById("coachingList");
+    const filtered = db.coachings.filter(c =>
+      !q || c.area.toLowerCase().includes(q) || c.name.toLowerCase().includes(q) || c.sport.toLowerCase().includes(q)
+    );
+
+    if (!filtered.length) {
+      list.innerHTML = `<p style="color:var(--muted);">Is area ke liye abhi koi coaching centre add nahi hua hai.</p>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(c => `
+      <div class="list-item">
+        <div style="flex:1;">
+          <span class="badge">${c.area}</span>
+          <h3 style="margin:4px 0;">${c.name}</h3>
+          <p style="font-size:0.9rem;"><strong>Sport:</strong> ${c.sport} | <strong>Contact Number:</strong> <a href="tel:${c.phone}">${c.phone}</a></p>
+          <p style="font-size:0.82rem; color:var(--success); font-weight:600;">My Value Sports Card holder ko 10% Discount milega</p>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  // 6. STUDENT LOGIN
+  function handleStudentLogin(e) {
+    e.preventDefault();
+    const idInput = document.getElementById("loginId").value.trim().toUpperCase();
+    const passInput = document.getElementById("loginPass").value.trim();
+
+    const found = db.students.find(s => s.id.toUpperCase() === idInput && s.password === passInput);
+    const out = document.getElementById("studentProfileView");
+
+    if (!found) {
+      out.innerHTML = `<div class="alert alert-warn">Galat Login ID ya Contact Number. Kripya sahi ID (jaise <code>MVS 00 1</code>) aur Contact Number dalein.</div>`;
+      return;
+    }
+
+    const uid = "login_" + found.id.replace(/\s+/g, "_");
+    out.innerHTML = renderStudentProfileWithPrintableCard(found, uid);
+    hydrateCardQR(found, uid);
+  }
+
+  // ADMIN PANEL
+  async function handleAddTournament(e) {
+    e.preventDefault();
+    const photoFile = document.getElementById("tPhoto").files[0];
+    const photoData = await fileToDataURL(photoFile);
+
+    db.tournaments.unshift({
+      id: "t_" + Date.now(),
+      title: document.getElementById("tTitle").value.trim(),
+      sport: document.getElementById("tSport").value.trim(),
+      date: document.getElementById("tDate").value.trim(),
+      venue: document.getElementById("tVenue").value.trim(),
+      prize: document.getElementById("tPrize").value.trim(),
+      photo: photoData
+    });
+    saveDB(db);
+    e.target.reset();
+    renderAdminPanel();
+    alert("Naya tournament add ho gaya hai!");
+  }
+
+  function handleAddCoaching(e) {
+    e.preventDefault();
+    db.coachings.unshift({
+      id: "c_" + Date.now(),
+      name: document.getElementById("cName").value.trim(),
+      phone: document.getElementById("cPhone").value.trim(),
+      area: document.getElementById("cArea").value.trim(),
+      sport: document.getElementById("cSport").value.trim()
+    });
+    saveDB(db);
+    e.target.reset();
+    renderAdminPanel();
+    alert("Coaching centre add ho gaya hai!");
+  }
+
+  function renderAdminPanel() {
+    if (!isAdminAuthenticated) return;
+
+    const totalUpdateFee = db.updateLogs.reduce((sum, item) => sum + Number(item.fee || UPDATE_FEE), 0);
+
+    document.getElementById("adminStatsRow").innerHTML = `
+      <div class="stat-box"><span>Total I-Card Students</span><strong>${db.students.length}</strong></div>
+      <div class="stat-box"><span>₹49 Updates Count</span><strong>${db.updateLogs.length}</strong></div>
+      <div class="stat-box"><span>₹49 Update Fee Collected</span><strong>₹${totalUpdateFee}</strong></div>
+      <div class="stat-box"><span>Tournaments / Academies</span><strong>${db.tournaments.length} / ${db.coachings.length}</strong></div>
+    `;
+
+    const tblWrap = document.getElementById("adminStudentsTable");
+    if (!db.students.length) {
+      tblWrap.innerHTML = `<p style="color:var(--muted);">Abhi koi I-Card student register nahi hua hai.</p>`;
+    } else {
+      tblWrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>I-Card ID</th>
+              <th>Naam</th>
+              <th>Sport</th>
+              <th>State</th>
+              <th>Contact</th>
+              <th>Card</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${db.students.map((s, idx) => `
+              <tr>
+                <td><strong>${s.id}</strong></td>
+                <td>${s.name}</td>
+                <td>${s.sport}</td>
+                <td>${s.state}</td>
+                <td>${s.phone}</td>
+                <td>${s.cardType}</td>
+                <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <button class="btn-primary btn-sm" onclick="viewAdminStudent(${idx})">Profile & Card</button>
+                  <button class="btn-accent btn-sm" onclick="openStudentUpdateTool(${idx})">Update (₹49)</button>
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    const logWrap = document.getElementById("adminFeeLogTable");
+    if (!db.updateLogs.length) {
+      logWrap.innerHTML = `<p style="color:var(--muted);">Abhi tak koi ₹49 I-Card update record nahi hai.</p>`;
+    } else {
+      logWrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Date / Time</th>
+              <th>Student ID</th>
+              <th>Naam</th>
+              <th>Updated Fields</th>
+              <th>Fee Collected</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${db.updateLogs.map(l => `
+              <tr>
+                <td>${l.date}</td>
+                <td><strong>${l.studentId}</strong></td>
+                <td>${l.studentName}</td>
+                <td>${l.changes.join(", ")}</td>
+                <td><strong>₹${l.fee}</strong></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    document.getElementById("adminExtraLogs").innerHTML = `
+      <p><strong>Free Members:</strong> ${db.freeMembers.length} | <strong>Tournament Registrations:</strong> ${db.registrations.length} | <strong>Sponsor Enquiries:</strong> ${db.sponsors.length}</p>
+    `;
+  }
+
+  function openStudentUpdateTool(index) {
+    const st = db.students[index];
+    if (!st) return;
+
+    document.getElementById("adminUpdateToolBox").innerHTML = `
+      <div class="card" style="background:#fffbeb; border-color:#fcd34d; margin:0;">
+        <h4>Update Student Photo / Contact Number — ${st.name} (${st.id})</h4>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+          Update charge: <strong>₹49</strong>. Contact number badalne par student ka login password bhi naye number se update ho jayega.
+        </p>
+        <form onsubmit="handleAdminStudentUpdate(event, ${index})">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Naya Contact Number (Current: ${st.phone})</label>
+              <input type="tel" id="updPhone" pattern="[0-9]{10}" placeholder="10-digit naya number (optional)" />
+            </div>
+            <div class="form-group">
+              <label>Nayi Photo Upload (Optional)</label>
+              <input type="file" id="updPhoto" accept="image/*" />
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="submit" class="btn-primary">Confirm Update & Record ₹49 Fee</button>
+            <button type="button" class="btn-outline btn-sm" style="color:#0f172a; border-color:#94a3b8;" onclick="document.getElementById('adminUpdateToolBox').innerHTML=''">Cancel</button>
+          </div>
+        </form>
+      </div>
+    `;
+  }
+
+  async function handleAdminStudentUpdate(e, index) {
+    e.preventDefault();
+    const st = db.students[index];
+    if (!st) return;
+
+    const newPhone = document.getElementById("updPhone").value.trim();
+    const photoFile = document.getElementById("updPhoto").files[0];
+    const changes = [];
+
+    if (newPhone && newPhone !== st.phone) {
+      st.phone = newPhone;
+      st.password = newPhone;
+      changes.push(`Contact Number -> ${newPhone}`);
+    }
+
+    if (photoFile) {
+      st.photo = await fileToDataURL(photoFile);
+      changes.push("Photo Updated");
+    }
+
+    if (!changes.length) {
+      alert("Kripya naya contact number ya nayi photo chunein.");
+      return;
+    }
+
+    db.updateLogs.unshift({
+      date: new Date().toLocaleString(),
+      studentId: st.id,
+      studentName: st.name,
+      changes,
+      fee: UPDATE_FEE
+    });
+
+    saveDB(db);
+    document.getElementById("adminUpdateToolBox").innerHTML = `
+      <div class="alert alert-success">
+        <strong>${st.id} (${st.name})</strong> update ho gaya! Changes: <strong>${changes.join(", ")}</strong> | Fee Logged: <strong>₹${UPDATE_FEE}</strong>.
+      </div>
+    `;
+    renderAdminPanel();
+    viewAdminStudent(index);
+  }
+
+  function viewAdminStudent(index) {
+    const st = db.students[index];
+    if (!st) return;
+    const uid = "admin_" + st.id.replace(/\s+/g, "_");
+    const box = document.getElementById("adminSelectedProfile");
+    box.innerHTML = renderStudentProfileWithPrintableCard(st, uid);
+    hydrateCardQR(st, uid);
+  }
+</script>
+</body>
+</html>
